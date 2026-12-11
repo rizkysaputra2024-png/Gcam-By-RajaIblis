@@ -38,5 +38,5 @@ dependencies {
     implementation("androidx.camera:camera-view:$camerax")
 
     // Mesin AI offline
-    implementation("com.google.ai.edge.litert:litert:2.4.1")
+    implementation("com.google.ai.edge.litert:litert:1.4.2")
 }

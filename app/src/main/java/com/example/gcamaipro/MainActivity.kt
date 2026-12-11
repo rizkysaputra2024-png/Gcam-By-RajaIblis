@@ -3,6 +3,8 @@ package com.example.gcamaipro
 import android.Manifest
 import android.content.ContentValues
 import android.content.pm.PackageManager
+import android.net.Uri
+import androidx.activity.result.contract.ActivityResultContracts
 import android.os.Bundle
 import android.os.Build
 import android.os.Environment
@@ -35,6 +37,19 @@ class MainActivity : AppCompatActivity() {
     private var usingFrontCamera = false
 
     private val permissionRequest = 100
+    private var selectedImageUri: Uri? = null
+
+private val galleryPicker =
+    registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) {
+            selectedImageUri = uri
+            Toast.makeText(
+                this,
+                "Foto berhasil dipilih!",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -137,8 +152,16 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        controls.addView(switch)
-        controls.addView(capture)
+        val gallery = Button(this).apply {
+    text = "GALERI"
+    setOnClickListener {
+        galleryPicker.launch("image/*")
+    }
+}
+
+controls.addView(switch)
+controls.addView(capture)
+controls.addView(gallery)
 
         root.addView(controls)
 
